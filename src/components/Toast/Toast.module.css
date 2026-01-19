@@ -1,0 +1,71 @@
+.toastContainer {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 50;
+}
+
+.toast {
+  min-width: 260px;
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.closed {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.toast-success {
+  background: linear-gradient(135deg, #1a7f37, #3fb950);
+}
+
+.toast-error {
+  background: linear-gradient(135deg, #d7263d, #ff5f5f);
+}
+
+.toast-info {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+}
+
+.message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.closeButton {
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.35);
+}

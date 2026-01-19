@@ -1,0 +1,129 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 40;
+}
+
+.overlay[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  background: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.35);
+  transform: translateX(calc(100% - var(--peek, 0px)));
+  transition: transform 0.3s ease;
+}
+
+.sidebar[data-open="true"] {
+  transform: translateX(0);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.closeButton {
+  border: none;
+  background: rgba(148, 163, 184, 0.15);
+  color: inherit;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.content {
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+.menuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: rgba(148, 163, 184, 0.12);
+  color: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+}
+
+.menuButton:hover {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.menuLabel {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.caret {
+  transition: transform 0.2s ease;
+  font-size: 14px;
+}
+
+.caret[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.submenu[data-open="true"] {
+  max-height: 320px;
+}
+
+.menuList[data-depth="1"] .menuButton {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.menuList[data-depth="2"] .menuButton {
+  background: rgba(148, 163, 184, 0.05);
+}
